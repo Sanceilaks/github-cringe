@@ -1,0 +1,27 @@
+[workspace]
+members = ["apps/backend"]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+version = "0.1.0"
+
+[workspace.dependencies]
+anyhow = "1"
+axum = "0.8"
+base64 = "0.22"
+diesel = { version = "2.3", features = ["postgres", "r2d2", "sqlite"] }
+diesel_migrations = "2.3"
+dotenvy = "0.15"
+getrandom = "0.2"
+libsqlite3-sys = { version = "0.35", features = ["bundled"] }
+pq-sys = { version = "0.7", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "http2", "charset"] }
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal"] }
+tower-http = { version = "0.6", features = ["cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+

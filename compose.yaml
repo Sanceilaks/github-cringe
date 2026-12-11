@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    environment:
+      BACKEND_ADDR: 0.0.0.0:3000
+      DATABASE_URL: ${DATABASE_URL:-/data/github-cringe.db}
+      DATABASE_POOL_SIZE: ${DATABASE_POOL_SIZE:-5}
+      RUST_LOG: ${RUST_LOG:-github_cringe_backend=info}
+    init: true
+    ports:
+      - "3000:3000"
+    volumes:
+      - backend-data:/data
+
+volumes:
+  backend-data:
+

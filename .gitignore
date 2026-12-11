@@ -1,0 +1,21 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Node.js
+node_modules/
+dist/
+.output/
+.wxt/
+*.tsbuildinfo
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Runtime (local)
+apps/backend/data/*
+!apps/backend/data/.gitkeep
+.env
+*.log

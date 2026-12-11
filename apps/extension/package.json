@@ -1,0 +1,24 @@
+{
+  "name": "github-cringe-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt -b firefox",
+    "dev:chrome": "wxt -b chrome",
+    "dev:firefox": "wxt -b firefox",
+    "build": "bun run build:chrome && bun run build:firefox",
+    "build:chrome": "wxt build -b chrome",
+    "build:firefox": "wxt build -b firefox",
+    "zip:chrome": "wxt zip -b chrome",
+    "zip:firefox": "wxt zip -b firefox",
+    "check": "wxt prepare && tsc --noEmit && bun test",
+    "test": "bun test",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.7.0",
+    "typescript": "^5.9.0",
+    "wxt": "^0.20.0"
+  }
+}
