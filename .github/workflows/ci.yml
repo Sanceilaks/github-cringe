@@ -51,4 +51,6 @@ jobs:
           name: extension-${{ matrix.browser }}
           path: apps/extension/.output/*.zip
           if-no-files-found: error
+          # WXT пишет архивы в .output. Каталог скрытый, без этого флага действие его пропускает.
+          include-hidden-files: true
 
